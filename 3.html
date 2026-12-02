@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>开学倒计时</title>
-    <script src="https://unpkg.com/dayjs@1.11.21/dayjs.min.js"></script>
-    <script src="https://unpkg.com/dayjs@1.11.21/plugin/duration.js"></script>
+    <title>寒假倒计时</title>
+    <script src="js/dayjs.min.js"></script>
+    <script src="js/duration.js"></script>
     <style>
         html, body {
             background-color: black;
@@ -62,7 +62,8 @@
             color: dimgray;
             border: none;
             outline: none;
-            position: absolute;
+            position: fixed;
+            left: 0;
             bottom: 0;
         }
 
@@ -70,12 +71,12 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
-            height: 100vh;
+            height: 100dvh;
         }
 
         .past {
             color: white;
-            font-size: 5.6vw;
+            font-size: 6.6vw;
             text-align: center;
         }
 
@@ -94,10 +95,11 @@
             <div id="ddate" class="a">0000年00月00日</div>
             <div id="week" class="a">星期X</div>
         </div>
-    <div class="center">
-        <div id="countdown" class="past">距离开学还剩</div>
-    </div>
-    <button id="button" class="button">全屏</button>
+        <div class="center">
+            <div class="past2">距离寒假放假</div>
+            <div id="countdown" class="past">还剩</div>
+        </div>
+        <button id="button" class="button">全屏</button>
     </div>
     
         
@@ -120,12 +122,7 @@
             let e = date3.getDate();
             
             ddate.textContent = `日期：${c}年${d}月${e}日`;
-        }
-        update_ddate();
-        setInterval(update_ddate, 1000);
 
-
-        function update_week() {
             const week = document.getElementById("week");
             const date2 = new Date();
             let a = date2.getDay();
@@ -148,32 +145,28 @@
             week.textContent = `星期${b}`;
             
         };
-        update_week();
-        setInterval(update_week, 1000);
+        update_ddate();
+        setInterval(update_ddate, 1000);
 
 
 
-        dayjs.extend(window.dayjs_plugin_duration);
-        
-        const target = dayjs('2026-09-01 07:00:00');
+        const target = new Date('2027-01-23T00:00:00+08:00').getTime();
         const pad = (n) => String(n).padStart(2, '0');
-        
         function update() {
-            const diff = target.diff(dayjs());
+            const diff = target - Date.now();
             if (diff <= 0) {
-                document.getElementById('countdown').innerText = '开学了！';
+                document.getElementById('countdown').innerText = '放假啦！！！';
                 return;
             }
-              
-            const dur = dayjs.duration(diff);
-            const days = Math.floor(dur.asDays());
-            const hours = dur.hours();
-            const minutes = dur.minutes();
-            const seconds = dur.seconds();
-
-            document.getElementById('countdown').innerText = 
-                `距离开学还剩: ${days}天 ${pad(hours)}时 ${pad(minutes)}分 ${pad(seconds)}秒`;
-            }
+            const totalSec = Math.ceil(diff / 1000); // 顶层向上取整，视觉更跟手
+            const days    = Math.floor(totalSec / 86400);
+            const hours   = Math.floor((totalSec % 86400) / 3600);
+            const minutes = Math.floor((totalSec % 3600) / 60);
+            const seconds = totalSec % 60;
+        
+            document.getElementById('countdown').innerText =
+                `还剩: ${days}天 ${pad(hours)}小时 ${pad(minutes)}分 ${pad(seconds)}秒`;
+        }
             
             update();
             setInterval(update, 100);
