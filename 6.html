@@ -58,7 +58,7 @@
         }
 
         .button {
-            background-color: black;
+            background-color: rgba(0, 0,0, 0);
             color: dimgray;
             border: none;
             outline: none;
@@ -85,11 +85,54 @@
             font-size: 5vw;
             text-align: center;
         }
+        html, body {
+            background-color: black;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .back {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;      /* 裁掉超出部分，这是"裁剪"的关键 */
+        }
+
+        /* ③ 图片：去掉全局 max 限制，允许溢出以被裁 */
+        .back img {
+            display: block;
+            max-width: none;
+            max-height: none;
+            flex-shrink: 0;        /* 防止 flex 把图片压缩回容器内 */
+        }
+
+        /* ④ 横屏：宽度撑满 → 裁上下 */
+        @media (orientation: landscape) {
+            .back img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        /* ⑤ 竖屏：高度撑满 → 裁左右 */
+        @media (orientation: portrait) {
+            .back img {
+                height: 100%;
+                width: auto;
+            }
+        }   
     </style>
 </head>
 <body>
-    <div class="b">
-        
+    <div class="back" id="back">
+        <img src="background.webp" alt="background">
+        <p style="position: absolute;color: white; font-size: 10vw;">  元旦快乐</p>
+    </div>
+    <div class="b" id="b">
         <div class="aaa">
             <div id="time" class="time">00:00:00</div>
             <div id="ddate" class="a">0000年00月00日</div>
@@ -99,9 +142,8 @@
             <div class="past2">距离2027年元旦</div>
             <div id="countdown" class="past">还剩</div>
         </div>
-        <button id="button" class="button">全屏</button>
     </div>
-    
+    <button id="button" class="button">全屏</button>
         
     <script>
         function update_time() {
@@ -155,6 +197,8 @@
         function update() {
             const diff = target - Date.now();
             if (diff <= 0) {
+                document.getElementById('back').style.display = 'flex';
+                document.getElementById('b').style.display = 'none';
                 document.getElementById('countdown').innerText = '元旦快乐！';
                 return;
             }
