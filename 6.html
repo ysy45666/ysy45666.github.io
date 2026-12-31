@@ -124,13 +124,34 @@
                 height: 100%;
                 width: auto;
             }
-        }   
+        }
+        @font-face {
+            font-family: 'aaa';
+            src: url('aaa.woff2') format(woff2);
+            font-weight: normal;
+            font-style: normal;
+        }
+        .v , .vv {
+            color: white;
+            text-align: center;
+            padding: 0;margin: 0;
+            font-family: 'aaa';
+        }
+        .v {
+            font-size: 10vw;
+        }
+        .vv {
+            font-size: 5vw;
+        }
     </style>
 </head>
 <body>
     <div class="back" id="back">
-        <img src="background.webp" alt="background">
-        <p style="position: absolute;color: white; font-size: 10vw;">  元旦快乐</p>
+        <img decoding="async" src="background.webp" alt="background">
+        <div style="position: absolute;">
+            <p class="v">元旦快乐</p>
+            <p class="vv">再见2026</p>
+        </div>
     </div>
     <div class="b" id="b">
         <div class="aaa">
@@ -192,7 +213,7 @@
 
 
 
-        const target = new Date('2027-01-01T00:00:00+08:00').getTime();
+        const target = new Date('2026-01-01T00:00:00+08:00').getTime();
         const pad = (n) => String(n).padStart(2, '0');
         function update() {
             const diff = target - Date.now();
