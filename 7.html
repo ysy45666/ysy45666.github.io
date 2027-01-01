@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>离谱事件创造器</title>
+    <style>
+        html body {
+            margin: 0;
+        }
+        .all {
+            display: flex;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+        .a {
+            padding: 10px;
+        }
+        .b {
+            height: 50px;
+            width: 100px;
+        }
+        .t {
+            height: 30px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="all">
+        <div class="a">
+            <p id="WhoT" class="t">？？？</p>
+            <button id="WhoB" class="b">选择人名</button>
+        </div>
+        <div class="a">
+            <p id="WhenT" class="t">？？？</p>
+            <button id="WhenB" class="b">选择时间</button>
+        </div>
+        <div class="a">
+            <p id="WhereT" class="t">？？？</p>
+            <button id="WhereB" class="b">选择地点</button>
+        </div>
+        <div class="a">
+            <p id="WhatT" class="t">？？？</p>
+            <button id="WhatB" class="b">选择事件</button>
+        </div>
+    </div>
+    <script>
+        const who = ["马铭晔","郭竞泽","张思恩","李安妮","郭瀚清","华仙瑞","曹津维","王厚宁","袁恺择","韩严淞","王婧瑶","徐聆溪","柳心茹","崔潆","丛日昕","张佳犇","张凯然","王跻达","吴国瑞","邓航","王基远","李宛纯","张乘维","王继彬","李若溪","王紫琪","陈佳希","王畅","伊思宇","王雨馨","翟心琦","吕汐颖","毛月佳","时尚民","张伟祺","王思妤","刘锐雪","吴静怡","刘泉溢","张潆今","刘佳怡","付梓鸣","裴欣雨","潘语彤","孟凡响","郑闳泽","刘金玥","周世伟","邱向阳"];
+        const when = ["凌晨4点","凌晨5点","凌晨6点","上午7点","上午8点","上午9点","上午10点","上午11点","中午","下午1点","下午2点","下午3点","下午4点","下午5点","晚上6点","晚上7点","晚上8点","晚上9点","晚上10点","半夜11点","半夜12点","半夜1点","半夜2点","半夜3点"];
+        const where = ["在学校","在厕所","在卫生间","在厨房","在马桶上","在桌子上","在茶几上","在箱子里","在马桶里","在电脑桌上","在凳子上","在讲台上","在走廊","在室外","在室内","在天台上","在泳池里","在洗手池里","在车里","在车下","在桌子下","在楼上","在公司","在公共卫生间","在饭店","在KTV","在酒吧","在台球厅","在小吃街","在小卖部","在网吧","在吸烟室里","在高铁上","在飞机上","在空中","在地里","在水里","在水上","在天上","在太空","在地球上","在月球上","在火星上","在太阳上","在毁神星上","在被窝里","在床上"];
+        const what = ["看电视","艹逼","玩耍","处对象","导管","射精","亲嘴","玩手机","骂人","玩电脑","打游戏","刷视频","续火花","抽烟","喝酒","唠嗑","打架","开会","闲聊","组团打游戏","打排位","上分","打扑克","打麻将","看电影","购物","网购","看片子","直播打赏","拍卖","赌博","刷手机","拍照","录像","监视","偷拍","偷东西","黑网站","发动DDoS攻击","抄答案","吃饭","干饭","睡觉","抠鼻屎","打工","表白","聊八卦","转笔","偷吃","梦游","杀人","口交","打呼噜"];
+        const WhoT = document.getElementById('WhoT');
+        const WhoB = document.getElementById('WhoB');
+        const WhenT = document.getElementById('WhenT');
+        const WhenB = document.getElementById('WhenB');
+        const WhereT = document.getElementById('WhereT');
+        const WhereB = document.getElementById('WhereB');
+        const WhatT = document.getElementById('WhatT');
+        const WhatB = document.getElementById('WhatB');
+        WhoB.addEventListener('click', () => cycle(who, WhoT));
+        WhenB.addEventListener('click', () => cycle(when, WhenT));
+        WhereB.addEventListener('click', () => cycle(where, WhereT));
+        WhatB.addEventListener('click', () => cycle(what, WhatT));
+        function cycle(a, b){
+            if(b.time1) {
+                clearInterval(b.time1);
+                b.time1 = null;
+                return;
+            }
+            let cca = 0;
+            const abo = [...a];
+            for (let i = abo.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [abo[i], abo[j]] = [abo[j], abo[i]];
+            }
+            b.time1 = setInterval(() => {
+                b.textContent = abo[cca++ % abo.length];
+            }, 50);
+        };
+        
+    </script>
+</body>
+</html>
